@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="brand">
+        <div class="logo">U</div>
+        <div>
+            <h2>UniPortal</h2>
+            <p>Singleton System</p>
+        </div>
+    </div>
+
+    <p class="menu-title" data-i18n="workspace">WORKSPACE</p>
+
+    <nav>
+        <button class="nav-link active" data-page="dashboard">
+            <span>▦</span>
+            <span data-i18n="dashboard">Dashboard</span>
+        </button>
+
+        <button class="nav-link" data-page="settings">
+            <span>⚙</span>
+            <span data-i18n="settings">University Settings</span>
+        </button>
+
+        <button class="nav-link" data-page="student">
+            <span>♙</span>
+            <span data-i18n="students">Student Module</span>
+        </button>
+
+        <button class="nav-link" data-page="teacher">
+            <span>♧</span>
+            <span data-i18n="teachers">Teacher Module</span>
+        </button>
+
+        <button class="nav-link" data-page="singleton">
+            <span>◇</span>
+            <span data-i18n="singleton">Singleton Test</span>
+        </button>
+    </nav>
+
+    <div class="online">
+        <span>●</span>
+        <span data-i18n="online">System Online</span>
+    </div>
+
+</div>
+
+
+<main>
+
+    <header>
+        <div>
+            <small data-i18n="management">UNIVERSITY MANAGEMENT</small>
+            <h1 id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="admin">
+            <span class="avatar">TA</span>
+            Administrator
+        </div>
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page active">
+
+        <div class="welcome">
+            <small data-i18n="welcome">WELCOME TO UNIPORTAL</small>
+
+            <h2 data-i18n="welcomeTitle">
+                University Management System
+            </h2>
+
+            <p data-i18n="welcomeDescription">
+                Manage university information, students and teachers in one place.
+            </p>
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card">
+                <span data-i18n="university">University</span>
+                <h2 id="dashUniversity">IITU</h2>
+            </div>
+
+            <div class="card">
+                <span data-i18n="academicYear">Academic Year</span>
+                <h2 id="dashYear">2026–2027</h2>
+            </div>
+
+            <div class="card">
+                <span data-i18n="semester">Semester</span>
+                <h2 id="dashSemester">1</h2>
+            </div>
+
+            <div class="card">
+                <span data-i18n="totalStudents">Total Students</span>
+                <h2 id="dashStudents">0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2 data-i18n="overview">University Overview</h2>
+
+            <p>
+                <b data-i18n="faculty">Faculty:</b>
+                <span id="dashFaculty"></span>
+            </p>
+
+            <p>
+                <b data-i18n="academicYear">Academic Year:</b>
+                <span id="overviewYear"></span>
+            </p>
+
+            <p>
+                <b data-i18n="semester">Semester:</b>
+                <span id="overviewSemester"></span>
+            </p>
+
+            <p>
+                <b data-i18n="language">Language:</b>
+                <span id="dashLanguage"></span>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIVERSITY SETTINGS -->
+
+    <section id="settings" class="page">
+
+        <div class="panel">
+
+            <h2 data-i18n="settings">University Settings</h2>
+
+            <p data-i18n="settingsDescription">
+                Manage university information.
+            </p>
+
+            <label data-i18n="universityName">University Name</label>
+            <input id="universityName" type="text">
+
+            <label data-i18n="academicYear">Academic Year</label>
+            <input id="academicYear" type="text">
+
+            <label data-i18n="faculty">Faculty</label>
+            <input id="faculty" type="text">
+
+            <label data-i18n="language">Interface Language</label>
+
+            <select id="language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="kz">Қазақша</option>
+            </select>
+
+            <label data-i18n="semester">Semester</label>
+
+            <select id="semester">
+                <option value="1">1</option>
+                <option value="2">2</option>
+            </select>
+
+            <button class="primary" id="saveSettings"
+                    data-i18n="save">
+                Save Settings
+            </button>
+
+            <p id="saveMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT MODULE -->
+
+    <section id="student" class="page">
+
+        <div class="section-title">
+            <h2 data-i18n="studentManagement">Student Management</h2>
+
+            <p data-i18n="studentDescription">
+                Add and manage university students.
+            </p>
+        </div>
+
+
+        <div class="panel">
+
+            <h2 data-i18n="addStudent">Add New Student</h2>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label data-i18n="firstName">First Name</label>
+                        <input id="firstName" type="text" required>
+                    </div>
+
+                    <div>
+                        <label data-i18n="lastName">Last Name</label>
+                        <input id="lastName" type="text" required>
+                    </div>
+
+                    <div>
+                        <label data-i18n="group">Group</label>
+                        <input id="studentGroup" type="text"
+                               placeholder="SIS-2410CB" required>
+                    </div>
+
+                    <div>
+                        <label data-i18n="specialty">Specialty</label>
+                        <input id="specialty" type="text" required>
+                    </div>
+
+                </div>
+
+                <button class="primary" type="submit"
+                        data-i18n="addStudent">
+                    Add Student
+                </button>
+
+            </form>
+
+            <p id="studentMessage"></p>
+
+        </div>
+
+
+        <div class="panel table-panel">
+
+            <h2 data-i18n="studentList">Student List</h2>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th data-i18n="number">#</th>
+                        <th data-i18n="firstName">First Name</th>
+                        <th data-i18n="lastName">Last Name</th>
+                        <th data-i18n="group">Group</th>
+                        <th data-i18n="specialty">Specialty</th>
+                        <th data-i18n="action">Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyStudents" data-i18n="noStudents">
+                No students added yet.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TEACHER MODULE -->
+
+    <section id="teacher" class="page">
+
+        <div class="panel">
+
+            <h2 data-i18n="teacherTitle">Teacher Module</h2>
+
+            <p data-i18n="teacherDescription">
+                Teacher workspace and university information.
+            </p>
+
+            <div id="teacherInfo"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SINGLETON TEST -->
+
+    <section id="singleton" class="page">
+
+        <div class="panel test">
+
+            <div class="test-icon">◇</div>
+
+            <h2 data-i18n="singletonTitle">
+                Singleton Pattern Test
+            </h2>
+
+            <p data-i18n="singletonDescription">
+                Singleton ensures that a class has only one instance.
+            </p>
+
+            <button class="primary" id="runTest"
+                    data-i18n="runTest">
+                Run Singleton Test
+            </button>
+
+            <h3 id="testResult" data-i18n="pressTest">
+                Press the button to start the test.
+            </h3>
+
+            <div class="code">
+                <p>Java Singleton:</p>
+                <code>UniversitySettings.getInstance()</code>
+
+                <p>JavaScript check:</p>
+                <code>object1 === object2</code>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        University Singleton Lab · 2026
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
